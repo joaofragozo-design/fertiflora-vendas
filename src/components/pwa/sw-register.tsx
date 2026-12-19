@@ -1,5 +1,6 @@
 'use client'
 
+import { comBase } from '@/lib/base'
 import { useEffect } from 'react'
 
 export function SwRegister() {
@@ -10,7 +11,7 @@ export function SwRegister() {
     // mudança de código durante desenvolvimento local.
     if (process.env.NODE_ENV !== 'production') return
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {})
+      navigator.serviceWorker.register(comBase('/sw.js'), { scope: comBase('/') }).catch(() => {})
     }
   }, [])
   return null

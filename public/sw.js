@@ -1,5 +1,9 @@
-const CACHE = 'fertiflora-vendas-v3' // v3: identidade nova (folha amarela) — invalida ícones antigos em cache
-const PRECACHE = ['/logo-fertiflora.png']
+const CACHE = 'fertiflora-vendas-v4' // v4: app mudou para fertiflora.vercel.app/vendas (portal)
+// Prefixo do app no portal ("/vendas"), tirado do escopo do próprio service worker.
+const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '')
+// Links de notificação vêm do servidor sem o prefixo ("/chat/123"); aqui ganham o /vendas.
+const comBase = (u) => (typeof u === 'string' && u.startsWith('/') && !u.startsWith(BASE + '/') ? BASE + u : u)
+const PRECACHE = [BASE + '/logo-fertiflora.png']
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)))
@@ -25,9 +29,11 @@ self.addEventListener('fetch', (e) => {
 
   const url = new URL(e.request.url)
   if (url.origin !== self.location.origin) return
-  if (url.pathname.startsWith('/api/')) return
+  // O endereço do portal também serve a Logística e o CT-e: só mexe no que é deste app.
+  if (!url.pathname.startsWith(BASE + '/')) return
+  if (url.pathname.startsWith(BASE + '/api/')) return
 
-  const eAtivoEstatico = url.pathname.startsWith('/_next/static/') || /\.(png|jpg|jpeg|svg|webp|ico|woff2?)$/.test(url.pathname)
+  const eAtivoEstatico = url.pathname.startsWith(BASE + '/_next/static/') || /\.(png|jpg|jpeg|svg|webp|ico|woff2?)$/.test(url.pathname)
   if (!eAtivoEstatico) return
 
   e.respondWith(
@@ -54,12 +60,12 @@ self.addEventListener('push', (e) => {
   }
   const titulo = dados.title || 'FertiVendas'
   const corpo = dados.body || 'Você tem uma notificação nova.'
-  const url = dados.url || '/'
+  const url = comBase(dados.url || '/')
   e.waitUntil(
     self.registration.showNotification(titulo, {
       body: corpo,
-      icon: '/icons/icon-192.png?v=2',
-      badge: '/icons/icon-192.png?v=2',
+      icon: BASE + '/icons/icon-192.png?v=2',
+      badge: BASE + '/icons/icon-192.png?v=2',
       data: { url },
     })
   )
@@ -68,7 +74,7 @@ self.addEventListener('push', (e) => {
 // Ao tocar na notificação: foca uma janela já aberta na URL certa, senão abre uma nova.
 self.addEventListener('notificationclick', (e) => {
   e.notification.close()
-  const url = e.notification.data && e.notification.data.url ? e.notification.data.url : '/'
+  const url = comBase(e.notification.data && e.notification.data.url ? e.notification.data.url : '/')
   e.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((lista) => {
       for (const cliente of lista) {

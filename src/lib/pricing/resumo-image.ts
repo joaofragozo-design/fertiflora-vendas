@@ -1,3 +1,4 @@
+import { comBase } from '@/lib/base'
 export interface ResumoSecao {
   title: string
   rows: [string, string][]
@@ -20,7 +21,7 @@ function carregarLogo(): Promise<HTMLImageElement | null> {
     const img = new Image()
     img.onload = () => resolve(img)
     img.onerror = () => resolve(null)
-    img.src = '/logo-fertiflora.png'
+    img.src = comBase('/logo-fertiflora.png')
   })
 }
 

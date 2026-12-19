@@ -1,5 +1,6 @@
 'use client'
 
+import { comBase } from '@/lib/base'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -52,7 +53,7 @@ export function LoginForm({ supabaseConfigured = true }: LoginFormProps) {
     window.dispatchEvent(new Event('growth:surge'))
 
     const next = searchParams.get('next')
-    const destination = next ?? ROUTES.DASHBOARD
+    const destination = comBase(next?.startsWith('/') ? next : ROUTES.DASHBOARD)
 
     // Navegação completa garante que os cookies de sessão do Supabase sejam
     // enviados na próxima request SSR; o pequeno delay deixa o surge visível

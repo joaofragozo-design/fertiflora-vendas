@@ -1,3 +1,4 @@
+import { comBase } from '@/lib/base'
 import { jsPDF } from 'jspdf'
 import { infoEmbalagem, calcularPedido, type Pedido } from './types'
 
@@ -55,7 +56,7 @@ const LIMITE_Y = ALTURA_PAGINA - 17
 /** Busca o logo e converte pra data URL — jsPDF precisa disso pra addImage no navegador. */
 async function carregarLogoBase64(): Promise<{ dataUrl: string; largura: number; altura: number } | null> {
   try {
-    const resposta = await fetch('/logo-fertiflora.png')
+    const resposta = await fetch(comBase('/logo-fertiflora.png'))
     if (!resposta.ok) return null
     const blob = await resposta.blob()
     const dataUrl = await new Promise<string>((resolve, reject) => {

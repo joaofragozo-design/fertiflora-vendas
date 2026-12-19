@@ -1,5 +1,6 @@
 'use client'
 
+import { comBase } from '@/lib/base'
 import { ArrowLeft, Download, Lock, Share2 } from 'lucide-react'
 import { gerarImagemResumo } from '@/lib/pricing/resumo-image'
 import type { CotacaoSalva } from '@/lib/cotacoes/types'
@@ -86,7 +87,7 @@ export function ComprovanteCotacao({ cotacao, clienteNome, onFechar }: Comprovan
         <div className="glass-light flex flex-col gap-4 rounded-[28px] p-6">
           <div className="flex flex-col items-center gap-1.5 border-b border-slate-800/10 pb-4 text-center">
             {/* eslint-disable-next-line @next/next/no-img-element -- precisa ser <img> pra ficar idêntico ao PNG exportado do comprovante */}
-            <img src="/logo-fertiflora.png" alt="FertiFlora" className="h-6 w-auto" />
+            <img src={comBase('/logo-fertiflora.png')} alt="FertiFlora" className="h-6 w-auto" />
             <div className="text-xs text-slate-800/55">Comprovante da cotação</div>
           </div>
 

@@ -1,3 +1,4 @@
+import { comBase } from '@/lib/base'
 import Image from 'next/image'
 import { cn } from '@/lib/utils/cn'
 
@@ -17,7 +18,7 @@ export function LogoMark({ size = 32, className, priority }: LogoMarkProps) {
   const width = Math.round(size * MARK_ASPECT_RATIO)
   return (
     <Image
-      src="/fertiflora-mark-amarelo.png"
+      src={comBase('/fertiflora-mark-amarelo.png')}
       alt="FertiVendas"
       width={width}
       height={size}

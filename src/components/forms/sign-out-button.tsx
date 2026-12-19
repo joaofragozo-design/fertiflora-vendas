@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { LogOut } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
-import { ROUTES } from '@/constants/routes'
 import { ConfirmDialog } from '@/components/ui/dialog'
 
 export function SignOutButton() {
@@ -14,7 +13,8 @@ export function SignOutButton() {
     setSaindo(true)
     const supabase = createClient()
     await supabase.auth.signOut()
-    window.location.href = ROUTES.LOGIN
+    // Volta para a página inicial do portal (fertiflora.vercel.app), onde se escolhe o sistema.
+    window.location.href = '/'
   }
 
   return (

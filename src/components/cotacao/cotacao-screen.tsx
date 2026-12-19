@@ -1,5 +1,6 @@
 'use client'
 
+import { comBase } from '@/lib/base'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowLeft, CheckCircle2, AlertTriangle, Download, Printer, ArrowLeftCircle, CalendarClock, Pencil, Share2, ShieldAlert, UserCircle2, ChevronRight, Loader2, Save, Lock, RotateCcw } from 'lucide-react'
@@ -98,7 +99,7 @@ export function CotacaoScreen({ formulas: formulasIniciais, dataTabela, vendedor
   useEffect(() => {
     let cancelado = false
     function buscar() {
-      fetch('/api/dolar')
+      fetch(comBase('/api/dolar'))
         .then((r) => r.json())
         .then((d) => { if (!cancelado) { setDolar(d.bid); setDolarAoVivo(true) } })
         .catch(() => { if (!cancelado) { setDolar((atual) => atual ?? 5.2); setDolarAoVivo(false) } })
@@ -689,7 +690,7 @@ export function CotacaoScreen({ formulas: formulasIniciais, dataTabela, vendedor
           <div className="glass-light flex flex-col gap-4 rounded-[28px] p-6">
             <div className="flex flex-col items-center gap-1.5 border-b border-slate-800/10 pb-4 text-center">
               {/* eslint-disable-next-line @next/next/no-img-element -- precisa ser <img> pra ficar idêntico ao PNG exportado do resumo */}
-              <img src="/logo-fertiflora.png" alt="FertiFlora" className="h-6 w-auto" />
+              <img src={comBase('/logo-fertiflora.png')} alt="FertiFlora" className="h-6 w-auto" />
               <div className="text-xs text-slate-800/55">Resumo da cotação</div>
             </div>
 

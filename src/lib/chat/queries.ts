@@ -1,3 +1,4 @@
+import { comBase } from '@/lib/base'
 import { createClient } from '@/lib/supabase/client'
 import { autenticarRealtime, removerCanalExistente } from '@/lib/supabase/realtime'
 import { listarRanking } from '@/lib/ranking/queries'
@@ -19,7 +20,7 @@ function colunasAnexo(anexo?: Anexo | null) {
 /** Dispara e esquece -- notificação push nunca pode travar nem quebrar o envio da mensagem
  *  em si; qualquer falha de rede/servidor aqui é só engolida. */
 function dispararPush(corpo: { destinatarios: string[]; titulo: string; corpo: string; url: string } | { todosExceto: string; titulo: string; corpo: string; url: string }) {
-  fetch('/api/push/enviar', {
+  fetch(comBase('/api/push/enviar'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(corpo),

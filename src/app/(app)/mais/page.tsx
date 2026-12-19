@@ -7,6 +7,7 @@ import { Logo } from '@/components/brand/logo'
 import { SignOutButton } from '@/components/forms/sign-out-button'
 import { SinoNotificacoes } from '@/components/notificacoes/sino-notificacoes'
 import { AnunciarIntensidade } from '@/components/scene/living-background/anunciar-intensidade'
+import { OutrosSistemas } from '@/components/navigation/outros-sistemas'
 
 export default async function MaisPage() {
   const supabase = await createClient()
@@ -46,6 +47,8 @@ export default async function MaisPage() {
             </>
           )}
         </div>
+
+        <OutrosSistemas />
       </div>
     </main>
   )

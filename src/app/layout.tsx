@@ -1,3 +1,4 @@
+import { comBase } from '@/lib/base'
 import type { Metadata, Viewport } from 'next'
 import { Sora, Manrope } from 'next/font/google'
 import { Toaster } from 'sonner'
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
     template: '%s | FertiVendas',
   },
   description: 'Sistema de gestão de vendas da FertiFlora Organomineral.',
-  manifest: '/manifest.webmanifest',
+  manifest: comBase('/manifest.webmanifest'),
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
